@@ -1,0 +1,12 @@
+{
+  "name": "booking-system-interview",
+  "private": true,
+  "workspaces": [
+    "fe",
+    "be"
+  ],
+  "scripts": {
+    "dev:fe": "bun --cwd fe run dev",
+    "dev:be": "bun --cwd be run dev"
+  }
+}

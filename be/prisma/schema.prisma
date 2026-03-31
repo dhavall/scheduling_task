@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  String               @id @default(cuid())
+  name                String
+  email               String               @unique
+  passwordHash        String
+  availabilityWindows AvailabilityWindow[]
+  bookingLink         BookingLink?
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+}
+
+model AvailabilityWindow {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date       String
+  startTime  String
+  endTime    String
+  bookings   Booking[]
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([userId, date])
+}
+
+model BookingLink {
+  id        String    @id @default(cuid())
+  userId    String    @unique
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug      String    @unique
+  isActive  Boolean   @default(true)
+  bookings  Booking[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Booking {
+  id                   String             @id @default(cuid())
+  bookingLinkId        String
+  availabilityWindowId String
+  bookingLink          BookingLink        @relation(fields: [bookingLinkId], references: [id], onDelete: Cascade)
+  availabilityWindow   AvailabilityWindow @relation(fields: [availabilityWindowId], references: [id], onDelete: Cascade)
+  date                 String
+  startTime            String
+  endTime              String
+  bookedByName         String
+  bookedByEmail        String
+  status               String             @default("CONFIRMED")
+  createdAt            DateTime           @default(now())
+
+  @@unique([bookingLinkId, date, startTime, endTime])
+  @@index([bookingLinkId, date])
+}
