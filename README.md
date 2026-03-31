@@ -17,6 +17,11 @@
 - Prevent double-booking for the same slot
 - Persist dashboard availability and booking link after refresh
 - Open a slot modal from each availability card and view booked vs available slots for that exact window
+<img width="1916" height="976" alt="image" src="https://github.com/user-attachments/assets/6c473bd3-0940-46e9-8f47-446f68162917" />
+<img width="1916" height="990" alt="image" src="https://github.com/user-attachments/assets/47631f5f-3988-4372-8e4b-8e67459cb7f6" />
+<img width="1916" height="984" alt="image" src="https://github.com/user-attachments/assets/21cb41a6-1182-4580-a29e-2d3904671381" />
+<img width="1919" height="858" alt="image" src="https://github.com/user-attachments/assets/1de845c0-6961-4bed-8cb5-308e2c2ff8a1" />
+
 
 ## Missing features
 
