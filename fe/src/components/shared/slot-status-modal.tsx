@@ -34,7 +34,7 @@ export function SlotStatusModal({
       aria-modal="true"
       aria-label="Slot overview"
     >
-      <Card className="w-full max-w-2xl">
+      <Card className="flex w-full max-w-2xl flex-col">
         <CardHeader className="flex flex-row items-start justify-between gap-4">
           <div className="space-y-2">
             <CardTitle>{title}</CardTitle>
@@ -44,12 +44,16 @@ export function SlotStatusModal({
             Close
           </Button>
         </CardHeader>
-        <CardContent>
-          {isLoading ? <p className="text-sm text-muted-foreground">Loading slots...</p> : null}
+        <CardContent className="flex max-h-[70vh] flex-col">
+          {isLoading ? (
+            <p className="text-sm text-muted-foreground">Loading slots...</p>
+          ) : null}
 
           {!isLoading && hasError ? (
             <div className="space-y-3">
-              <p className="text-sm text-muted-foreground">We could not load slot status for this availability window.</p>
+              <p className="text-sm text-muted-foreground">
+                We could not load slot status for this availability window.
+              </p>
               <Button type="button" variant="outline" onClick={onRetry}>
                 Retry
               </Button>
@@ -57,8 +61,8 @@ export function SlotStatusModal({
           ) : null}
 
           {!isLoading && !hasError ? (
-            <ul className="space-y-3">
-              {slots.map(slot => (
+            <ul className="flex-1 space-y-3 overflow-y-auto pr-1">
+              {slots.map((slot) => (
                 <li
                   key={`${slot.startTime}-${slot.endTime}`}
                   className="flex items-center justify-between rounded-lg border border-border bg-card p-3 text-sm"
@@ -66,7 +70,13 @@ export function SlotStatusModal({
                   <span>
                     {slot.startTime} - {slot.endTime}
                   </span>
-                  <span className={slot.status === "BOOKED" ? "font-medium text-destructive" : "font-medium text-emerald-600"}>
+                  <span
+                    className={
+                      slot.status === "BOOKED"
+                        ? "font-medium text-destructive"
+                        : "font-medium text-emerald-600"
+                    }
+                  >
                     {slot.status === "BOOKED" ? "Booked" : "Available"}
                   </span>
                 </li>
